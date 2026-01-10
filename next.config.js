@@ -1,10 +1,10 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  output: 'export',
+  // output: 'export',
 
-  basePath: '/Cygnatrix',
+  // basePath: '/Cygnatrix',
   
-  assetPrefix: '/Cygnatrix',
+  // assetPrefix: '/Cygnatrix',
 
   trailingSlash: true,
 

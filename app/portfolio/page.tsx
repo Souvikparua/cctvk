@@ -7,6 +7,9 @@ import { Card, CardContent } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { ExternalLink } from "lucide-react"
 
+// Note: Metadata export is not available in client components
+// Consider moving metadata to a separate page.tsx if needed
+
 export default function PortfolioPage() {
   const [filter, setFilter] = useState("all")
 

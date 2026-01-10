@@ -4,6 +4,22 @@ import { Footer } from "@/components/footer"
 import { Card, CardContent } from "@/components/ui/card"
 import { Counter } from "@/components/ui/counter"
 import { Target, Eye, Shield, Zap, TrendingUp, Award, CheckCircle } from "lucide-react"
+import type { Metadata } from "next"
+
+export const metadata: Metadata = {
+  title: "About Us - Innovative IT Solutions Company",
+  description: "Learn about Cygnatrix IT Solutions - a leading technology company delivering innovative web development, mobile apps, and cloud solutions with 500+ projects completed worldwide.",
+  keywords: ["about Cygnatrix", "IT company", "technology solutions", "software development company", "digital transformation experts"],
+  openGraph: {
+    title: "About Cygnatrix IT Solutions",
+    description: "Leading IT solutions provider with 500+ successful projects, 10+ years experience, and 200+ satisfied clients worldwide.",
+    url: "https://yourdomain.com/about",
+    type: "website",
+  },
+  alternates: {
+    canonical: "https://yourdomain.com/about",
+  },
+}
 
 export default function AboutPage() {
   const values = [

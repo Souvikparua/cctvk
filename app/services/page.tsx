@@ -4,6 +4,22 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import Link from "next/link"
 import { Code, Smartphone, Palette, Cloud, Cpu, Settings, CheckCircle, ArrowRight } from "lucide-react"
+import type { Metadata } from "next"
+
+export const metadata: Metadata = {
+  title: "Our Services - Web & Mobile Development Solutions",
+  description: "Professional IT services: Web development, mobile apps, UI/UX design, cloud solutions, AI automation, and 24/7 maintenance. Custom solutions for startups and enterprises.",
+  keywords: ["web development services", "mobile app development", "UI/UX design", "cloud solutions", "AI automation", "software maintenance", "IT consulting"],
+  openGraph: {
+    title: "IT Services - Cygnatrix Solutions",
+    description: "Comprehensive IT services including web development, mobile apps, UI/UX design, cloud solutions, and AI automation.",
+    url: "https://yourdomain.com/services",
+    type: "website",
+  },
+  alternates: {
+    canonical: "https://yourdomain.com/services",
+  },
+}
 
 export default function ServicesPage() {
   const services = [

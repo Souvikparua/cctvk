@@ -6,20 +6,16 @@ import { ChevronLeft, ChevronRight } from "lucide-react"
 
 const slides = [
   {
-    image: "/hero.jpg",
-    alt: "Cygnatrix modern office space with teal sofas and orange accents"
+    image: "/cctv.jpg",
+    alt: "CCTV Security Camera Installation"
   },
   {
     image: "/hero1.jpg",
-    alt: "Cygnatrix team working in modern office environment"
+    alt: "Professional Security Surveillance System"
   },
-  // {
-  //   image: "/hero2.jpg",
-  //   alt: "Cygnatrix professional workspace"
-  // }
-   {
+  {
     image: "/hero2.jpg",
-    alt: "Cygnatrix team working in modern office environment"
+    alt: "Advanced Security Camera Technology"
   }
 ]
 

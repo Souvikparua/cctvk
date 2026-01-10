@@ -22,10 +22,15 @@ import {
   Quote,
   CheckCircle,
   ArrowRight,
-  ArrowLeft, // Added ArrowLeft
+  ArrowLeft,
+  ChevronLeft,
+  ChevronRight,
   Users,
   Building,
   Briefcase,
+  Monitor,
+  Eye,
+  Radio,
 } from "lucide-react"
 
 export default function HomePage() {
@@ -156,107 +161,187 @@ export default function HomePage() {
       <Navbar />
 
       {/* Hero Section */}
-      <section className="relative min-h-[90vh] flex items-center justify-center pt-24 overflow-hidden">
+      <section className="relative min-h-[90vh] flex items-center justify-center pt-32 overflow-hidden bg-[#1a2332]">
         {/* Background Carousel */}
         <HeroCarousel />
+        
+        {/* Dark Overlay */}
+        <div className="absolute inset-0 bg-black/60 z-[1]"></div>
 
         <div className="container mx-auto px-4 py-16 relative z-10">
-          <div className="max-w-4xl mx-auto text-center">
+          <div className="max-w-5xl mx-auto text-center">
             {/* Badge */}
             <div className="flex justify-center mb-8 animate-fade-in">
-              <div className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white shadow-xl border border-purple-200">
-                <CheckCircle className="w-5 h-5 text-purple-600" />
-                <span className="text-sm font-semibold text-gray-800">Trusted by 250+ Enterprise Clients</span>
+              <div className="inline-flex items-center gap-2">
+                <div className="w-3 h-3 bg-[#e63946] rounded-full animate-pulse"></div>
+                <span className="text-sm font-bold text-white uppercase tracking-widest">FIVE-STAR SERVICE</span>
               </div>
             </div>
 
-            {/* Heading */}
-            <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold mb-6 text-balance leading-[1.1] text-gray-900 drop-shadow-sm">
-              Building Smart <span className="gradient-text drop-shadow-sm">Digital Solutions</span> for the Future
-            </h1>
+            {/* Heading with Corner Brackets */}
+            <div className="relative inline-block mb-12">
+              <div className="absolute -top-4 -left-4 w-16 h-16 border-l-4 border-t-4 border-white"></div>
+              <div className="absolute -top-4 -right-4 w-16 h-16 border-r-4 border-t-4 border-white"></div>
+              <div className="absolute -bottom-4 -left-4 w-16 h-16 border-l-4 border-b-4 border-white"></div>
+              <div className="absolute -bottom-4 -right-4 w-16 h-16 border-r-4 border-b-4 border-white"></div>
+              <h1 className="text-5xl md:text-6xl lg:text-7xl font-black uppercase tracking-wider text-white px-12 py-8">
+                SAFETY IN EVERY FRAME
+              </h1>
+            </div>
 
-            <p className="text-lg md:text-xl mb-10 leading-relaxed max-w-3xl mx-auto text-white drop-shadow-sm font-medium">
-              We are a team of passionate developers, analysts, and designers with the vision to transform your business
-              through innovative technology and strategic digital solutions.
-            </p>
-
-            {/* CTA Buttons */}
-            <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
-              <Button asChild size="lg" className="btn-gradient text-base px-8 h-12 font-semibold rounded-lg shadow-xl">
-                <Link href="/contact">
-                  Let's Collaborate
-                  <ArrowRight className="ml-2 w-5 h-5" />
-                </Link>
-              </Button>
-              <Button asChild size="lg" variant="outline" className="btn-outline-modern text-base px-8 h-12 font-semibold rounded-lg bg-white shadow-xl">
-                <Link href="/services">Explore Solutions</Link>
+            {/* CTA Button */}
+            <div className="flex justify-center mb-20">
+              <Button 
+                asChild 
+                size="lg"
+                className="bg-transparent hover:bg-white/10 text-white border-2 border-white font-bold uppercase tracking-wide px-10 text-sm h-14"
+              >
+                <Link href="/contact">GET A FREE QUOTE</Link>
               </Button>
             </div>
 
-            {/* Stats */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-8 pt-12 max-w-3xl mx-auto">
-              {stats.map((stat, index) => (
-                <div key={index} className="text-center bg-white p-6 rounded-xl hover:scale-105 transition-transform shadow-xl" style={{ animationDelay: `${index * 0.1}s` }}>
-                  <div className="text-4xl md:text-5xl font-bold gradient-text mb-2">{stat.value}</div>
-                  <div className="text-sm text-gray-600 font-medium">{stat.label}</div>
+            {/* Features */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pt-12 max-w-5xl mx-auto">
+              <div className="text-center group">
+                <div className="flex justify-center mb-4">
+                  <div className="w-20 h-20 border-4 border-[#e63946] rounded-lg flex items-center justify-center group-hover:bg-[#e63946] transition-colors">
+                    <span className="text-3xl font-black text-[#e63946] group-hover:text-white transition-colors">4K</span>
+                  </div>
                 </div>
-              ))}
+                <h3 className="text-xl font-bold text-white uppercase tracking-wide mb-2">ULTRA HIGH RESOLUTION</h3>
+                <p className="text-gray-400">Trust us to deliver reliable solutions.</p>
+              </div>
+              
+              <div className="text-center group">
+                <div className="flex justify-center mb-4">
+                  <div className="w-20 h-20 border-4 border-[#e63946] rounded-full flex items-center justify-center group-hover:bg-[#e63946] transition-colors">
+                    <Eye className="w-10 h-10 text-[#e63946] group-hover:text-white transition-colors" />
+                  </div>
+                </div>
+                <h3 className="text-xl font-bold text-white uppercase tracking-wide mb-2">NIGHT VISION</h3>
+                <p className="text-gray-400">Trust us to deliver reliable solutions.</p>
+              </div>
+              
+              <div className="text-center group">
+                <div className="flex justify-center mb-4">
+                  <div className="w-20 h-20 border-4 border-[#e63946] rounded-full flex items-center justify-center group-hover:bg-[#e63946] transition-colors">
+                    <Radio className="w-10 h-10 text-[#e63946] group-hover:text-white transition-colors" />
+                  </div>
+                </div>
+                <h3 className="text-xl font-bold text-white uppercase tracking-wide mb-2">MOTION DETECTION</h3>
+                <p className="text-gray-400">Trust us to deliver reliable solutions.</p>
+              </div>
             </div>
           </div>
         </div>
+
+        {/* Navigation Arrows */}
+        <button 
+          className="absolute left-4 top-1/2 -translate-y-1/2 z-10 w-12 h-12 flex items-center justify-center text-white hover:bg-white/10 transition-colors rounded-full"
+          aria-label="Previous slide"
+        >
+          <ChevronLeft size={32} />
+        </button>
+        <button 
+          className="absolute right-4 top-1/2 -translate-y-1/2 z-10 w-12 h-12 flex items-center justify-center text-white hover:bg-white/10 transition-colors rounded-full"
+          aria-label="Next slide"
+        >
+          <ChevronRight size={32} />
+        </button>
+
+        {/* Slide Indicator */}
+        <div className="absolute bottom-8 right-8 z-10 text-white text-xl font-bold">
+          2 / 2
+        </div>
       </section>
 
-      <section className="py-24 bg-gradient-to-br from-purple-50/50 to-blue-50/50">
+      {/* Services Section */}
+      <section className="py-24 bg-[#0a1628]">
         <div className="container mx-auto px-4">
           <div className="max-w-6xl mx-auto">
-            <div className="grid lg:grid-cols-2 gap-12 items-center">
-              <div>
-                <h2 className="text-4xl md:text-5xl font-bold mb-6 text-balance">
-                  Together we solve your <span className="gradient-text">technology challenges</span>
-                </h2>
-                <p className="text-lg mb-8 leading-relaxed text-gray-600">
-                  With a team of 50+ experts and 15 years experience by your side, we turn ideas into successful digital
-                  solutions to solve challenges and drive efficiency, scalability and resilience in your business.
-                </p>
-                <Button asChild size="lg" className="btn-gradient font-semibold h-12 rounded-lg shadow-lg">
-                  <Link href="/contact">
-                    Start a Collaboration
-                    <ArrowRight className="ml-2 w-5 h-5" />
-                  </Link>
-                </Button>
+            {/* Section Header */}
+            <div className="text-center mb-16">
+              <p className="text-sm text-gray-400 uppercase tracking-widest mb-4">OUR SERVICES</p>
+              <h2 className="text-4xl md:text-5xl font-black uppercase tracking-wide text-white mb-4">
+                PROFESSIONAL CCTV<br />INSTALLATION AND SECURITY<br />SERVICES
+              </h2>
+            </div>
 
-                {/* Client ratings */}
-                <div className="flex gap-6 mt-10 pt-8">
-                  <div className="glass p-6 rounded-xl">
-                    <div className="flex items-baseline gap-2 mb-1">
-                      <Counter to={4.9} decimals={1} className="text-3xl font-bold gradient-text" />
-                      <span className="text-sm text-gray-500">/ 5.0</span>
-                    </div>
-                    <p className="text-sm text-gray-700 font-medium">Google Rating</p>
+            {/* Services Grid */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+              {/* Installation */}
+              <div className="bg-[#1a2540] p-8 rounded-lg group hover:bg-[#243050] transition-colors relative overflow-hidden">
+                <div className="absolute bottom-0 right-0 w-20 h-20 bg-gradient-to-tl from-[#e63946]/10 to-transparent"></div>
+                <div className="relative z-10">
+                  <div className="w-16 h-16 mb-6">
+                    <svg viewBox="0 0 64 64" fill="none" className="w-full h-full">
+                      <path d="M32 8L40 16L32 24L24 16L32 8Z" stroke="#e63946" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
+                      <rect x="20" y="24" width="24" height="32" stroke="#e63946" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
+                      <circle cx="32" cy="40" r="4" stroke="#e63946" strokeWidth="3"/>
+                    </svg>
                   </div>
-                  <div className="glass p-6 rounded-xl">
-                    <div className="flex items-baseline gap-2 mb-1">
-                      <Counter to={4.8} decimals={1} className="text-3xl font-bold gradient-text" />
-                      <span className="text-sm text-gray-500">/ 5.0</span>
-                    </div>
-                    <p className="text-sm text-gray-700 font-medium">Clutch Rating</p>
-                  </div>
+                  <h3 className="text-xl font-bold text-white uppercase tracking-wide mb-4">INSTALLATION</h3>
+                  <p className="text-gray-400 text-sm leading-relaxed">
+                    Setting up cameras in strategic locations to ensure optimal coverage.
+                  </p>
                 </div>
               </div>
 
-              <div className="relative">
-                <Image
-                  src="/about.jpg"
-                  alt="Professional team of developers collaborating on modern tech"
-                  width={600}
-                  height={600}
-                  className="rounded-xl shadow-2xl w-full"
-                />
-                <div className="absolute -bottom-6 -left-6 p-6 rounded-xl shadow-2xl gradient-bg">
-                  <div className="text-4xl font-bold mb-1 text-white">
-                    <Counter to={600} suffix="+" className="text-4xl font-bold text-white" />
+              {/* System Design */}
+              <div className="bg-[#1a2540] p-8 rounded-lg group hover:bg-[#243050] transition-colors relative overflow-hidden">
+                <div className="absolute bottom-0 right-0 w-20 h-20 bg-gradient-to-tl from-[#e63946]/10 to-transparent"></div>
+                <div className="relative z-10">
+                  <div className="w-16 h-16 mb-6">
+                    <svg viewBox="0 0 64 64" fill="none" className="w-full h-full">
+                      <rect x="12" y="28" width="16" height="16" stroke="#e63946" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
+                      <rect x="36" y="12" width="16" height="16" stroke="#e63946" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
+                      <rect x="36" y="36" width="16" height="16" stroke="#e63946" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
+                      <line x1="28" y1="36" x2="36" y2="20" stroke="#e63946" strokeWidth="3"/>
+                      <line x1="28" y1="36" x2="36" y2="44" stroke="#e63946" strokeWidth="3"/>
+                    </svg>
                   </div>
-                  <div className="text-sm text-white/90 font-medium">Strong Team</div>
+                  <h3 className="text-xl font-bold text-white uppercase tracking-wide mb-4">SYSTEM DESIGN</h3>
+                  <p className="text-gray-400 text-sm leading-relaxed">
+                    Customized security system planning to meet specific requirements.
+                  </p>
+                </div>
+              </div>
+
+              {/* Maintenance */}
+              <div className="bg-[#1a2540] p-8 rounded-lg group hover:bg-[#243050] transition-colors relative overflow-hidden">
+                <div className="absolute bottom-0 right-0 w-20 h-20 bg-gradient-to-tl from-[#e63946]/10 to-transparent"></div>
+                <div className="relative z-10">
+                  <div className="w-16 h-16 mb-6">
+                    <svg viewBox="0 0 64 64" fill="none" className="w-full h-full">
+                      <circle cx="32" cy="32" r="20" stroke="#e63946" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
+                      <path d="M32 16V32L40 40" stroke="#e63946" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
+                      <circle cx="32" cy="32" r="12" stroke="#e63946" strokeWidth="2"/>
+                      <line x1="28" y1="28" x2="36" y2="36" stroke="#e63946" strokeWidth="2"/>
+                    </svg>
+                  </div>
+                  <h3 className="text-xl font-bold text-white uppercase tracking-wide mb-4">MAINTENANCE</h3>
+                  <p className="text-gray-400 text-sm leading-relaxed">
+                    Regular servicing and fixing of camera systems to ensure continuous functionality.
+                  </p>
+                </div>
+              </div>
+
+              {/* Monitoring */}
+              <div className="bg-[#1a2540] p-8 rounded-lg group hover:bg-[#243050] transition-colors relative overflow-hidden">
+                <div className="absolute bottom-0 right-0 w-20 h-20 bg-gradient-to-tl from-[#e63946]/10 to-transparent"></div>
+                <div className="relative z-10">
+                  <div className="w-16 h-16 mb-6">
+                    <svg viewBox="0 0 64 64" fill="none" className="w-full h-full">
+                      <rect x="8" y="12" width="48" height="32" rx="2" stroke="#e63946" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
+                      <rect x="24" y="44" width="16" height="8" stroke="#e63946" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
+                      <line x1="16" y1="52" x2="48" y2="52" stroke="#e63946" strokeWidth="3" strokeLinecap="round"/>
+                      <circle cx="32" cy="28" r="6" stroke="#e63946" strokeWidth="2"/>
+                    </svg>
+                  </div>
+                  <h3 className="text-xl font-bold text-white uppercase tracking-wide mb-4">MONITORING</h3>
+                  <p className="text-gray-400 text-sm leading-relaxed">
+                    Real-time monitoring of security cameras by professionals or automated systems.
+                  </p>
                 </div>
               </div>
             </div>
@@ -264,457 +349,402 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="py-24 bg-white">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold mb-4 text-balance text-gray-900">Solutions<span className="gradient-text"> we deliver</span></h2>
-            <p className="text-lg max-w-2xl mx-auto leading-relaxed text-black-600">
-              Comprehensive technology services designed to accelerate your digital transformation
-            </p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-7xl mx-auto">
-            {services.map((service, index) => {
-              const Icon = service.icon
-              const gradients = [
-                'from-purple-500 to-blue-500',
-                'from-blue-500 to-cyan-500',
-                'from-pink-500 to-purple-500',
-                'from-cyan-500 to-blue-500',
-                'from-purple-500 to-pink-500',
-                'from-blue-500 to-purple-500'
-              ]
-              return (
-                <Card
-                  key={index}
-                  className="card-modern group"
-                >
-                  <CardContent className="p-8">
-                    <div className={`w-14 h-14 bg-gradient-to-br ${gradients[index % gradients.length]} rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-all duration-300 shadow-lg`}>
-                      <Icon className="text-white" size={24} />
-                    </div>
-                    <h3 className="text-xl font-bold mb-3 text-gray-900">
-                      {service.title}
-                    </h3>
-                    <p className="text-gray-600 leading-relaxed mb-6">{service.description}</p>
-                    <Link
-                      href="/services"
-                      className="inline-flex items-center text-sm font-semibold text-purple-600 hover:text-purple-700 transition-colors group/link"
-                    >
-                      Learn More
-                      <ArrowRight className="ml-2 w-4 h-4 group-hover/link:translate-x-1 transition-transform" />
-                    </Link>
-                  </CardContent>
-                </Card>
-              )
-            })}
-          </div>
-
-          <div className="text-center mt-12">
-            <Button asChild size="lg" variant="outline" className="btn-outline-modern font-semibold rounded-lg">
-              <Link href="/services">View All Services</Link>
-            </Button>
-          </div>
+      {/* Why Choose Us Section */}
+      <section className="relative py-24 overflow-hidden bg-[#1a2842]">
+        {/* Background Image - Right Side */}
+        <div className="absolute inset-y-0 right-0 w-1/2 z-0 hidden lg:block">
+          <Image
+            src="/w.jpg"
+            alt="Security camera surveillance"
+            fill
+            className="object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-l from-transparent via-[#1a2842]/20 to-[#1a2842]"></div>
         </div>
-      </section>
 
-     {/* Solutions for every industry Section - Fixed Hover Logic */}
-      <section className="py-24 bg-white">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4 text-gray-900 font-sans">
-              Solutions for<span className="gradient-text"> every industry</span>
-            </h2>
-            <p className="text-black-500 max-w-3xl mx-auto leading-relaxed">
-              We offer unlimited solutions to all your business needs. In the installation package we prepare search engine optimization, 
-              social media support, we provide corporate identity and graphic design services.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 max-w-7xl mx-auto">
-            {industries.map((industry, index) => {
-              const Icon = industry.icon
-              return (
-                <div
-                  key={index}
-                  /* The 'group' class here allows children to react when this card is hovered */
-                  className="group flex flex-col items-center p-10 bg-white border border-transparent hover:shadow-2xl transition-all duration-300 cursor-pointer"
-                >
-                  {/* Icon Box: Default border is light gray, turns black on card hover */}
-                  <div className="w-24 h-24 border border-gray-200 border-solid flex items-center justify-center mb-8 bg-white transition-colors duration-300 group-hover:border-black group-hover:border-2">
-                    <Icon 
-                      size={40} 
-                      className="text-[#8e61bb]" 
-                      strokeWidth={1.5}
-                    />
-                  </div>
-
-                  {/* Title */}
-                  <h3 className="text-xl font-bold mb-3 text-gray-900 group-hover:text-black transition-colors">
-                    {industry.label}
-                  </h3>
-
-                  {/* Description text from your image */}
-                  <p className="text-sm text-gray-400 text-center leading-relaxed">
-                    Falaningo Ipsum dolroin gravida nibh vel velit aliquet. Aenean lorem quis {industry.label.toLowerCase()}..
-                  </p>
-                </div>
-              )
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* Why top companies trust us Section */}
-      <section className="py-24 bg-white">
-        <div className="container mx-auto px-4">
+        <div className="container mx-auto px-4 relative z-10">
           <div className="max-w-7xl mx-auto">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-              
-              {/* Left Side: Large Image */}
-              <div className="relative aspect-square overflow-hidden rounded-sm">
-                <Image
-                  src="/testmonial.jpg" 
-                  alt="Our team working together"
-                  width={600}
-                  height={600}
-                  className="w-full h-full object-cover"
-                />
-              </div>
+            <div className="grid lg:grid-cols-2 gap-12">
+              {/* Left Side - Content */}
+              <div className="space-y-6">
+                {/* Badge */}
+                <div className="flex items-center gap-2 animate-fade-in">
+                  <div className="w-3 h-3 bg-[#e63946] rounded-full animate-pulse"></div>
+                  <span className="text-xs text-gray-300 uppercase tracking-widest font-semibold">WHY CHOOSE US</span>
+                </div>
 
-              {/* Right Side: Content and Features */}
-              <div className="flex flex-col">
-                <div className="mb-10">
-                  <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-4 leading-tight">
-                    Why top companies<span className="gradient-text"> trust us</span>
-                  </h2>
-                  {/* Underline removed */}
-                  <p className="text-gray-500 leading-relaxed">
-                    Our commitment to excellence and proven track record make us the preferred technology partner.
-                  </p>
+                {/* Main Heading */}
+                <h2 className="text-3xl md:text-4xl lg:text-5xl font-black uppercase tracking-wide text-white leading-tight animate-fade-in">
+                  UNMATCHED SURVEILLANCE,<br />UNRIVALED PROTECTION
+                </h2>
+
+                {/* Experience Box */}
+                <div className="inline-block animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
+                  <div className="bg-[#0d1929] border-l-4 border-[#0d1929] py-8 px-12 inline-block">
+                    <div className="text-7xl md:text-8xl font-black text-white mb-1 leading-none">
+                      15
+                    </div>
+                    <div className="text-base text-gray-400 font-normal tracking-wide">
+                      Years of Experience
+                    </div>
+                  </div>
                 </div>
 
                 {/* Features List */}
-                <div className="space-y-8">
-                  {features.map((feature, index) => {
-                    const Icon = feature.icon
-                    return (
-                      <div key={index} className="flex items-start gap-6 group">
-                        {/* Icon Container with subtle Purple Border */}
-                        <div className="flex-shrink-0 w-14 h-14 border border-purple-100 rounded-xl flex items-center justify-center shadow-sm group-hover:shadow-md transition-all bg-white group-hover:bg-purple-50/30">
-                          {/* Icon using your specific brand purple */}
-                          <Icon className="text-[#8e61bb]" size={24} />
-                        </div>
-                        
-                        {/* Text Content */}
-                        <div className="flex-grow">
-                          <h3 className="text-lg font-bold text-gray-900 mb-1">
-                            {feature.title}
-                          </h3>
-                          <p className="text-gray-500 text-sm leading-relaxed max-w-md">
-                            {feature.description}
-                          </p>
-                        </div>
+                <div className="space-y-3 pt-2">
+                  {[
+                    "Expertise You Can Trust",
+                    "Top-Notch Technology",
+                    "Custom Solutions for Every Budget",
+                    "24/7 Support and Maintenance",
+                    "Comprehensive Security Solutions",
+                    "Proven Track Record"
+                  ].map((feature, index) => (
+                    <div 
+                      key={index}
+                      className="flex items-center gap-3 group animate-slide-in-left"
+                      style={{ animationDelay: `${0.3 + index * 0.1}s` }}
+                    >
+                      <div className="flex-shrink-0">
+                        <svg className="w-5 h-5 text-[#e63946]" fill="currentColor" viewBox="0 0 20 20">
+                          <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                        </svg>
                       </div>
-                    )
-                  })}
+                      <span className="text-base text-white font-normal group-hover:text-gray-300 transition-colors">
+                        {feature}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+
+                {/* CTA Button */}
+                <div className="pt-4 animate-fade-in" style={{ animationDelay: '0.9s' }}>
+                  <Button 
+                    asChild 
+                    size="lg"
+                    className="bg-[#e63946] hover:bg-[#d62839] text-white border-none font-bold uppercase tracking-wider px-8 text-xs h-12"
+                  >
+                    <Link href="/contact">GET A FREE QUOTE</Link>
+                  </Button>
                 </div>
               </div>
 
+              {/* Right Side - Image Space (for mobile) */}
+              <div className="lg:hidden">
+                <Image
+                  src="/w.jpg"
+                  alt="Security camera surveillance"
+                  width={600}
+                  height={400}
+                  className="rounded-lg w-full"
+                />
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Testimonial Section with Glass Card */}
-<section className="py-24 bg-muted/30 relative overflow-hidden">
-  {/* Background Image */}
-  <div className="absolute inset-0 z-0">
-    <Image
-      src="/test.jpg"
-      alt="Background"
-      fill
-      className="w-full h-full object-cover"
-    />
-    {/* Optional overlay for better text readability */}
-    <div className="absolute inset-0 bg-black/20"></div>
-  </div>
-
-  <div className="container mx-auto px-4 relative z-10">
-    <div className="text-center mb-16">
-      <h2 className="text-4xl md:text-5xl font-bold mb-4 text-white drop-shadow-sm">
-        Happy <span className="gradient-text"> Clients</span>
-        </h2>
-      <p className="text-lg text-white/90 max-w-2xl mx-auto leading-relaxed drop-shadow-sm">
-        We thanks for all our awesome testimonials! There are hundreds of our happy customers!
-      </p>
-    </div>
-          
-    <div className="max-w-4xl mx-auto">
-      {/* Glass Card */}
-      <div className="backdrop-blur-xl bg-white/10 border border-white/20 rounded-xl overflow-hidden shadow-2xl shadow-black/20">
-        <div className="flex flex-col md:flex-row">
-          {/* Main Content - Now set to w-full to fill the card */}
-          <div className="w-full p-10 min-h-[350px] flex flex-col justify-between">
-            <div>
-              <div className="mb-6">
-                <h3 className="text-2xl md:text-3xl font-bold mb-4 text-white drop-shadow-sm">
-                  {testimonials[currentIndex].title}
-                </h3>
-                <div className="w-16 h-1 bg-gradient-to-r from-purple-300 to-blue-300 mb-6"></div>
-              </div>
-              
-              <p className="text-white/90 mb-6 leading-relaxed text-lg italic drop-shadow-sm">
-                "{testimonials[currentIndex].quote}"
-              </p>
-            </div>
-            
-            <div className="mt-8">
-              <p className="font-bold text-xl text-white drop-shadow-sm">{testimonials[currentIndex].author}</p>
-              <p className="text-white/80 drop-shadow-sm">- {testimonials[currentIndex].location || testimonials[currentIndex].company}</p>
-            </div>
-          </div>
-          
-          {/* The decorative icon section has been removed from here */}
-        </div>
-        
-        {/* Decorative dots - Glass style */}
-        <div className="flex justify-center gap-2 pb-8">
-          {testimonials.map((_, index) => (
-            <button
-              key={index}
-              onClick={() => setCurrentIndex(index)}
-              className={`w-3 h-3 rounded-full transition-all duration-300 backdrop-blur-sm border border-white/20 ${
-                index === currentIndex ? 'bg-white scale-125' : 'bg-white/30 hover:bg-white/50'
-              }`}
-              aria-label={`Go to slide ${index + 1}`}
-            />
-          ))}
-        </div>
-      </div>
-      
-      {/* Navigation arrows - Glass style */}
-      <div className="flex justify-center mt-10 gap-4">
-        <Button 
-          variant="outline" 
-          size="icon" 
-          className="rounded-full h-12 w-12 hover:bg-white/20 backdrop-blur-sm bg-white/10 border-white/20 text-white hover:scale-105 transition-all"
-          onClick={prevSlide}
-        >
-          <ArrowLeft className="w-5 h-5" />
-        </Button>
-        <Button 
-          variant="outline" 
-          size="icon" 
-          className="rounded-full h-12 w-12 hover:bg-white/20 backdrop-blur-sm bg-white/10 border-white/20 text-white hover:scale-105 transition-all"
-          onClick={nextSlide}
-        >
-          <ArrowRight className="w-5 h-5" />
-        </Button>
-      </div>
-    </div>
-  </div>
-</section>
-
-      {/* Technology Stack Section */}
-      <section className="py-20 bg-white">
+      {/* Officially Certified Section */}
+      <section className="py-24 bg-[#0a1628]">
         <div className="container mx-auto px-4">
           <div className="max-w-7xl mx-auto">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-              
-              {/* Left Side: Image */}
-              <div className="relative">
-                <div className="rounded-3xl overflow-hidden bg-gradient-to-br from-green-100 to-green-50">
-                  <Image
-                    src="/develop.jpg"
-                    alt="Developer working on technology"
-                    width={600}
-                    height={600}
-                    className="w-full h-auto"
-                  />
+            {/* Section Header */}
+            <div className="text-center mb-16">
+              <div className="flex items-center justify-center gap-2 mb-6 animate-fade-in">
+                <div className="w-3 h-3 bg-[#e63946] rounded-full animate-pulse"></div>
+                <span className="text-sm text-white uppercase tracking-widest font-bold">OUR ACCREDITATIONS</span>
+              </div>
+              <h2 className="text-4xl md:text-5xl font-black uppercase tracking-wider text-white animate-fade-in">
+                OFFICIALLY CERTIFIED
+              </h2>
+            </div>
+
+            {/* Certification Badges */}
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8 items-center justify-items-center">
+              {/* ISO 14001 Badge */}
+              <div className="group animate-fade-in-up" style={{ animationDelay: '0.1s' }}>
+                <div className="relative w-32 h-32 flex items-center justify-center transform group-hover:scale-110 transition-transform duration-300">
+                  <svg viewBox="0 0 120 120" className="w-full h-full">
+                    <circle cx="60" cy="60" r="55" fill="none" stroke="#e63946" strokeWidth="3" strokeDasharray="5,5"/>
+                    <circle cx="60" cy="60" r="48" fill="none" stroke="#e63946" strokeWidth="2"/>
+                    <text x="60" y="50" textAnchor="middle" fill="white" fontSize="10" fontWeight="bold">CERTIFIED</text>
+                    <text x="60" y="68" textAnchor="middle" fill="white" fontSize="20" fontWeight="900">ISO</text>
+                    <text x="60" y="82" textAnchor="middle" fill="white" fontSize="18" fontWeight="900">14001</text>
+                    <text x="60" y="95" textAnchor="middle" fill="white" fontSize="8" fontWeight="bold">CERTIFIED</text>
+                  </svg>
                 </div>
               </div>
 
-              {/* Right Side: Content and Tech Logos */}
-              <div>
-                <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-[#003d5c] mb-6 leading-tight -mt-24">
-                  Our technology stack
-                </h2>
-                <p className="text-gray-600 text-lg mb-8 leading-relaxed">
-                  Whether it's one person or an entire team, we have a range of experts who can build your digital software solution right.
-                </p>
-
-                {/* Technology Logo Grid */}
-                <div className="grid grid-cols-6 gap-4">
-                  {/* Row 1 */}
-                  <a href="https://www.python.org/" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center p-3 rounded-lg hover:bg-gray-50 transition-colors">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/c/c3/Python-logo-notext.svg" alt="Transparent Python Logo" width="100" height={40} className="w-10 h-10" />
-                  </a>
-                  <a href="https://www.microsoft.com/en-us/sql-server" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center p-3 rounded-lg hover:bg-gray-50 transition-colors">
-                    <img src="https://www.svgrepo.com/show/303229/microsoft-sql-server-logo.svg" alt="SQL Server" className="w-10 h-10 object-contain" />
-                  </a>
-                  <a href="https://nodejs.org/" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center p-3 rounded-lg hover:bg-gray-50 transition-colors">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/d/d9/Node.js_logo.svg" alt="Node.js" className="w-10 h-10 object-contain" />
-                  </a>
-                  <a href="https://www.r-project.org/" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center p-3 rounded-lg hover:bg-gray-50 transition-colors">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/1/1b/R_logo.svg" alt="R" className="w-10 h-10 object-contain" />
-                  </a>
-                  <a href="https://learn.microsoft.com/en-us/dotnet/csharp/" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center p-3 rounded-lg hover:bg-gray-50 transition-colors">
-                    <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/csharp/csharp-original.svg" alt="C#" className="w-10 h-10 object-contain" />
-                  </a>
-                  <a href="https://golang.org/" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center p-3 rounded-lg hover:bg-gray-50 transition-colors">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/0/05/Go_Logo_Blue.svg" alt="Go" className="w-10 h-10 object-contain" />
-                  </a>
-
-                  {/* Row 2 */}
-                  <a href="https://developer.android.com/" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center p-3 rounded-lg hover:bg-gray-50 transition-colors">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/d/d7/Android_robot.svg" alt="Android" className="w-10 h-10 object-contain" />
-                  </a>
-                  <a href="https://developer.apple.com/" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center p-3 rounded-lg hover:bg-gray-50 transition-colors">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/Apple_logo_black.svg" alt="Apple" className="w-10 h-10 object-contain" />
-                  </a>
-                  <a href="https://laravel.com/" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center p-3 rounded-lg hover:bg-gray-50 transition-colors">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/9/9a/Laravel.svg" alt="Laravel" className="w-10 h-10 object-contain" />
-                  </a>
-                  <a href="https://flutter.dev/" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center p-3 rounded-lg hover:bg-gray-50 transition-colors">
-                    <img src="https://cdn.simpleicons.org/flutter/02569B" alt="Flutter" className="w-10 h-10 object-contain" />
-                  </a>
-                  <a href="https://kotlinlang.org/" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center p-3 rounded-lg hover:bg-gray-50 transition-colors">
-                    <img src="https://cdn.simpleicons.org/kotlin/7F52FF" alt="Kotlin" className="w-10 h-10 object-contain" />
-                  </a>
-                  <a href="https://dotnet.microsoft.com/" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center p-3 rounded-lg hover:bg-gray-50 transition-colors">
-                    <img
-                      src="https://upload.wikimedia.org/wikipedia/commons/7/7d/Microsoft_.NET_logo.svg"
-                      alt=".NET"
-                      className="w-10 h-10 object-contain"
-                    />
-                  </a>
-
-                  {/* Row 3 */}
-                  <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center p-3 rounded-lg hover:bg-gray-50 transition-colors">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/9/99/Unofficial_JavaScript_logo_2.svg" alt="JavaScript" className="w-10 h-10 object-contain" />
-                  </a>
-                  <a href="https://reactjs.org/" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center p-3 rounded-lg hover:bg-gray-50 transition-colors">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/a/a7/React-icon.svg" alt="React" className="w-10 h-10 object-contain" />
-                  </a>
-                  <a href="https://angular.io/" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center p-3 rounded-lg hover:bg-gray-50 transition-colors">
-                    <img src="https://cdn.simpleicons.org/angular/DD0031" alt="Angular" className="w-10 h-10 object-contain" />
-                  </a>
-                  <a href="https://vuejs.org/" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center p-3 rounded-lg hover:bg-gray-50 transition-colors">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/9/95/Vue.js_Logo_2.svg" alt="Vue.js" className="w-10 h-10 object-contain" />
-                  </a>
-                  <a href="https://redux.js.org/" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center p-3 rounded-lg hover:bg-gray-50 transition-colors">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/4/49/Redux.png" alt="Redux" className="w-10 h-10 object-contain" />
-                  </a>
-                  <a href="https://www.typescriptlang.org/" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center p-3 rounded-lg hover:bg-gray-50 transition-colors">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/4/4c/Typescript_logo_2020.svg" alt="TypeScript" className="w-10 h-10 object-contain" />
-                  </a>
-
-                  {/* Row 4 */}
-                  <a href="https://aws.amazon.com/" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center p-3 rounded-lg hover:bg-gray-50 transition-colors">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/9/93/Amazon_Web_Services_Logo.svg" alt="AWS" className="w-10 h-10 object-contain" />
-                  </a>
-                  <a href="https://azure.microsoft.com/" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center p-3 rounded-lg hover:bg-gray-50 transition-colors">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/Microsoft_Azure.svg" alt="Azure" className="w-10 h-10 object-contain" />
-                  </a>
-                  <a href="https://cloud.google.com/" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center p-3 rounded-lg hover:bg-gray-50 transition-colors">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/5/51/Google_Cloud_logo.svg" alt="Google Cloud" className="w-10 h-10 object-contain" />
-                  </a>
-                  <a href="https://kubernetes.io/" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center p-3 rounded-lg hover:bg-gray-50 transition-colors">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/3/39/Kubernetes_logo_without_workmark.svg" alt="Kubernetes" className="w-10 h-10 object-contain" />
-                  </a>
-                  <a href="https://www.docker.com/" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center p-3 rounded-lg hover:bg-gray-50 transition-colors">
-                    <img src="https://cdn.simpleicons.org/docker/2496ED" alt="Docker" className="w-10 h-10 object-contain" />
-                  </a>
-                  <a href="https://www.jenkins.io/" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center p-3 rounded-lg hover:bg-gray-50 transition-colors">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/e/e3/Jenkins_logo_with_title.svg" alt="Jenkins" className="w-10 h-10 object-contain" />
-                  </a>
-
-                  {/* Row 5 */}
-                  <a href="https://www.mongodb.com/" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center p-3 rounded-lg hover:bg-gray-50 transition-colors">
-                    <img src="https://www.svgrepo.com/show/331488/mongodb.svg" alt="MongoDB" className="w-10 h-10 object-contain" />
-                  </a>
-                  <a href="https://www.postgresql.org/" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center p-3 rounded-lg hover:bg-gray-50 transition-colors">
-                    <img src="https://cdn.simpleicons.org/postgresql/4169E1" alt="PostgreSQL" className="w-10 h-10 object-contain" />
-                  </a>
-                  <a href="https://www.mysql.com/" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center p-3 rounded-lg hover:bg-gray-50 transition-colors">
-                    <img src="https://www.svgrepo.com/show/303251/mysql-logo.svg" alt="MySQL" className="w-10 h-10 object-contain" />
-                  </a>
-                  
-                  <a href="https://sass-lang.com/" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center p-3 rounded-lg hover:bg-gray-50 transition-colors">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/9/96/Sass_Logo_Color.svg" alt="Sass" className="w-10 h-10 object-contain" />
-                  </a>
-                  <a href="https://getbootstrap.com/" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center p-3 rounded-lg hover:bg-gray-50 transition-colors">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/b/b2/Bootstrap_logo.svg" alt="Bootstrap" className="w-10 h-10 object-contain" />
-                  </a>
-
-                  {/* Row 6 */}
-                  <a href="https://www.shopify.com/" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center p-3 rounded-lg hover:bg-gray-50 transition-colors">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/0/0e/Shopify_logo_2018.svg" alt="Shopify" className="w-10 h-10 object-contain" />
-                  </a>
-                  <a href="https://www.wix.com/" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center p-3 rounded-lg hover:bg-gray-50 transition-colors">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/7/76/Wix.com_website_logo.svg" alt="Wix" className="w-10 h-10 object-contain" />
-                  </a>
-                 
-                  <a href="https://www.hubspot.com/" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center p-3 rounded-lg hover:bg-gray-50 transition-colors">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/3/3f/HubSpot_Logo.svg" alt="HubSpot" className="w-10 h-10 object-contain" />
-                  </a>
-                  <a href="https://www.salesforce.com/" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center p-3 rounded-lg hover:bg-gray-50 transition-colors">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/f/f9/Salesforce.com_logo.svg" alt="Salesforce" className="w-10 h-10 object-contain" />
-                  </a>
-                  <a href="https://nextjs.org/" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center p-3 rounded-lg hover:bg-gray-50 transition-colors">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/8/8e/Nextjs-logo.svg" alt="Next.js" className="w-10 h-10 object-contain" />
-                  </a>
+              {/* ISO 9001 Circular Badge */}
+              <div className="group animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
+                <div className="relative w-32 h-32 flex items-center justify-center transform group-hover:scale-110 transition-transform duration-300">
+                  <svg viewBox="0 0 120 120" className="w-full h-full">
+                    <circle cx="60" cy="60" r="55" fill="#e63946"/>
+                    <circle cx="60" cy="60" r="48" fill="#0a1628"/>
+                    <circle cx="60" cy="60" r="45" fill="none" stroke="#e63946" strokeWidth="2"/>
+                    <text x="60" y="35" textAnchor="middle" fill="white" fontSize="8" fontWeight="bold">INTERNATIONAL QUALITY</text>
+                    <text x="60" y="58" textAnchor="middle" fill="white" fontSize="18" fontWeight="900">ISO 9001</text>
+                    <text x="60" y="75" textAnchor="middle" fill="#e63946" fontSize="24" fontWeight="bold">✓</text>
+                    <text x="60" y="90" textAnchor="middle" fill="white" fontSize="8" fontWeight="bold">CERTIFIED</text>
+                  </svg>
                 </div>
               </div>
 
+              {/* ISO 9001 Stars Badge */}
+              <div className="group animate-fade-in-up" style={{ animationDelay: '0.3s' }}>
+                <div className="relative w-32 h-32 flex items-center justify-center transform group-hover:scale-110 transition-transform duration-300">
+                  <svg viewBox="0 0 120 120" className="w-full h-full">
+                    <circle cx="60" cy="60" r="55" fill="none" stroke="#e63946" strokeWidth="2"/>
+                    <circle cx="60" cy="60" r="50" fill="none" stroke="#e63946" strokeWidth="1" strokeDasharray="2,2"/>
+                    <circle cx="60" cy="60" r="45" fill="#0a1628"/>
+                    <text x="60" y="50" textAnchor="middle" fill="white" fontSize="22" fontWeight="900">ISO</text>
+                    <text x="60" y="68" textAnchor="middle" fill="white" fontSize="22" fontWeight="900">9001</text>
+                    <text x="60" y="80" textAnchor="middle" fill="white" fontSize="8" fontWeight="bold">CERTIFIED</text>
+                    <text x="60" y="92" textAnchor="middle" fill="#e63946" fontSize="12">★★★★</text>
+                  </svg>
+                </div>
+              </div>
+
+              {/* ISO 14001 Quality Badge */}
+              <div className="group animate-fade-in-up" style={{ animationDelay: '0.4s' }}>
+                <div className="relative w-32 h-32 flex items-center justify-center transform group-hover:scale-110 transition-transform duration-300">
+                  <svg viewBox="0 0 120 120" className="w-full h-full">
+                    <circle cx="60" cy="60" r="55" fill="#e63946"/>
+                    <circle cx="60" cy="60" r="48" fill="#0a1628"/>
+                    <path d="M 60 25 L 70 45 L 90 45 L 75 58 L 82 78 L 60 65 L 38 78 L 45 58 L 30 45 L 50 45 Z" fill="none" stroke="#e63946" strokeWidth="2"/>
+                    <text x="60" y="35" textAnchor="middle" fill="white" fontSize="8" fontWeight="bold">CERTIFIED QUALITY</text>
+                    <text x="60" y="68" textAnchor="middle" fill="white" fontSize="16" fontWeight="900">ISO 14001</text>
+                    <text x="60" y="90" textAnchor="middle" fill="white" fontSize="8" fontWeight="bold">CERTIFIED QUALITY</text>
+                  </svg>
+                </div>
+              </div>
+
+              {/* ISO 9001 Quality Assured Badge */}
+              <div className="group animate-fade-in-up" style={{ animationDelay: '0.5s' }}>
+                <div className="relative w-32 h-32 flex items-center justify-center transform group-hover:scale-110 transition-transform duration-300">
+                  <svg viewBox="0 0 120 120" className="w-full h-full">
+                    <circle cx="60" cy="60" r="55" fill="none" stroke="#e63946" strokeWidth="3"/>
+                    <circle cx="60" cy="60" r="48" fill="none" stroke="#e63946" strokeWidth="1" strokeDasharray="3,3"/>
+                    <circle cx="60" cy="60" r="42" fill="#0a1628"/>
+                    <text x="60" y="35" textAnchor="middle" fill="white" fontSize="8" fontWeight="bold">QUALITY ASSURED</text>
+                    <text x="60" y="50" textAnchor="middle" fill="#e63946" fontSize="12">★★★★★</text>
+                    <text x="60" y="68" textAnchor="middle" fill="white" fontSize="18" fontWeight="900">ISO9001</text>
+                    <text x="60" y="85" textAnchor="middle" fill="white" fontSize="8" fontWeight="bold">CERTIFIED</text>
+                  </svg>
+                </div>
+              </div>
+
+              {/* ISO 22000 Badge */}
+              <div className="group animate-fade-in-up" style={{ animationDelay: '0.6s' }}>
+                <div className="relative w-32 h-32 flex items-center justify-center transform group-hover:scale-110 transition-transform duration-300">
+                  <svg viewBox="0 0 120 120" className="w-full h-full">
+                    <circle cx="60" cy="60" r="55" fill="#e63946"/>
+                    <circle cx="60" cy="60" r="50" fill="#0a1628"/>
+                    <path d="M 40 50 Q 60 30 80 50" fill="none" stroke="#e63946" strokeWidth="2"/>
+                    <path d="M 40 70 Q 60 90 80 70" fill="none" stroke="#e63946" strokeWidth="2"/>
+                    <text x="60" y="35" textAnchor="middle" fill="white" fontSize="8" fontWeight="bold">QUALITY ASSURANCE</text>
+                    <text x="60" y="65" textAnchor="middle" fill="white" fontSize="18" fontWeight="900">ISO22000</text>
+                    <text x="60" y="78" textAnchor="middle" fill="white" fontSize="8" fontWeight="bold">CERTIFIED</text>
+                    <text x="60" y="90" textAnchor="middle" fill="white" fontSize="8" fontWeight="bold">ISO GUARANTEE</text>
+                  </svg>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="py-24 relative overflow-hidden mb-16 rounded-3xl mx-4 md:mx-8">
-        {/* Video Background */}
-        <video
-          autoPlay
-          loop
-          muted
-          playsInline
-          className="absolute inset-0 w-full h-full object-cover rounded-3xl"
-        >
-          <source src="/cta.mp4" type="video/mp4" />
-        </video>
-        
-        {/* Overlay for better text readability */}
-        <div className="absolute inset-0 bg-blue-900/30 rounded-3xl"></div>
-        
-        <div className="container mx-auto px-4 text-center relative z-10">
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 text-balance animate-fade-in text-white drop-shadow-lg">
-            Ready to Transform Your Business?
-          </h2>
-          <p className="text-xl mb-10 max-w-2xl mx-auto leading-relaxed text-white/95 animate-fade-in-up drop-shadow-md">
-            Let's start a conversation about how we can help you achieve your digital transformation goals
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button 
-              asChild 
-              size="lg" 
-              className="text-base px-8 h-12 bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 text-white font-semibold shadow-xl hover:shadow-blue-500/50 hover:scale-105 transition-all duration-300 animate-bounce-slow border-0"
-            >
-              <Link href="/contact">
-                Get Started Today
-                <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
-              </Link>
-            </Button>
-            <Button
-              asChild
-              size="lg"
-              className="text-base px-8 h-12 bg-white text-blue-700 hover:bg-gradient-to-r hover:from-blue-600 hover:to-cyan-600 hover:text-white font-semibold shadow-xl hover:shadow-cyan-500/50 hover:scale-105 transition-all duration-300 border-2 border-blue-200"
-            >
-              <Link href="/portfolio" className="flex items-center">
-                View Our Work
-                <span className="ml-2 inline-block group-hover:rotate-12 transition-transform">✨</span>
-              </Link>
-            </Button>
+      {/* Brand Choice Section */}
+      <section className="py-24 bg-[#1e2d3f]">
+        <div className="container mx-auto px-4">
+          <div className="max-w-7xl mx-auto">
+            {/* Section Header */}
+            <div className="text-center mb-16">
+              <div className="flex items-center justify-center gap-2 mb-6 animate-fade-in">
+                <div className="w-3 h-3 bg-[#e63946] rounded-full animate-pulse"></div>
+                <span className="text-sm text-gray-400 uppercase tracking-widest font-bold">MOST COMPLETE</span>
+              </div>
+              <h2 className="text-4xl md:text-5xl font-black uppercase tracking-wider text-white animate-fade-in">
+                BRAND CHOICE
+              </h2>
+            </div>
+
+            {/* Brand Grid */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
+              {/* Brand 1 - SWANN */}
+              <div className="group animate-fade-in-up relative overflow-hidden rounded-lg" style={{ animationDelay: '0.1s' }}>
+                <div className="bg-[#2a3d52] rounded-lg p-8 flex flex-col items-center justify-center aspect-video transition-all duration-300">
+                  <Image
+                    src="/prod1.jpg"
+                    alt="SWANN Security System"
+                    width={300}
+                    height={200}
+                    className="w-full h-auto object-contain mb-6"
+                  />
+                  <h3 className="text-xl font-black text-white uppercase tracking-wider">SWANN</h3>
+                </div>
+                {/* Hover Overlay */}
+                <div className="absolute inset-0 bg-[#0a1628] opacity-0 group-hover:opacity-100 transition-all duration-300 flex flex-col justify-between p-8 rounded-lg">
+                  <div>
+                    <h3 className="text-xl font-black text-white uppercase tracking-wider mb-4">SWANN</h3>
+                    <p className="text-gray-300 text-sm leading-relaxed">
+                      Non ullamco magna qui non dolore sit ut prudent quis sit et ni si sed occaecat dolore consectetur tempor nostrud sit laboris in nostrud sed.
+                    </p>
+                  </div>
+                  <Button 
+                    asChild 
+                    className="bg-[#e63946] hover:bg-[#d62839] text-white border-none font-bold uppercase tracking-wider text-xs h-10 w-fit"
+                  >
+                    <Link href="/portfolio">VIEW DETAILS</Link>
+                  </Button>
+                </div>
+              </div>
+
+              {/* Brand 2 - HONEYWELL */}
+              <div className="group animate-fade-in-up relative overflow-hidden rounded-lg" style={{ animationDelay: '0.2s' }}>
+                <div className="bg-[#2a3d52] rounded-lg p-8 flex flex-col items-center justify-center aspect-video transition-all duration-300">
+                  <Image
+                    src="/prod2.jpg"
+                    alt="HONEYWELL Security System"
+                    width={300}
+                    height={200}
+                    className="w-full h-auto object-contain mb-6"
+                  />
+                  <h3 className="text-xl font-black text-white uppercase tracking-wider">HONEYWELL</h3>
+                </div>
+                {/* Hover Overlay */}
+                <div className="absolute inset-0 bg-[#0a1628] opacity-0 group-hover:opacity-100 transition-all duration-300 flex flex-col justify-between p-8 rounded-lg">
+                  <div>
+                    <h3 className="text-xl font-black text-white uppercase tracking-wider mb-4">HONEYWELL</h3>
+                    <p className="text-gray-300 text-sm leading-relaxed">
+                      Non ullamco magna qui non dolore sit ut prudent quis sit et ni si sed occaecat dolore consectetur tempor nostrud sit laboris in nostrud sed.
+                    </p>
+                  </div>
+                  <Button 
+                    asChild 
+                    className="bg-[#e63946] hover:bg-[#d62839] text-white border-none font-bold uppercase tracking-wider text-xs h-10 w-fit"
+                  >
+                    <Link href="/portfolio">VIEW DETAILS</Link>
+                  </Button>
+                </div>
+              </div>
+
+              {/* Brand 3 - HIKVISION */}
+              <div className="group animate-fade-in-up relative overflow-hidden rounded-lg" style={{ animationDelay: '0.3s' }}>
+                <div className="bg-[#2a3d52] rounded-lg p-8 flex flex-col items-center justify-center aspect-video transition-all duration-300">
+                  <Image
+                    src="/prod3.jpg"
+                    alt="HIKVISION Security System"
+                    width={300}
+                    height={200}
+                    className="w-full h-auto object-contain mb-6"
+                  />
+                  <h3 className="text-xl font-black text-white uppercase tracking-wider">HIKVISION</h3>
+                </div>
+                {/* Hover Overlay */}
+                <div className="absolute inset-0 bg-[#0a1628] opacity-0 group-hover:opacity-100 transition-all duration-300 flex flex-col justify-between p-8 rounded-lg">
+                  <div>
+                    <h3 className="text-xl font-black text-white uppercase tracking-wider mb-4">HIKVISION</h3>
+                    <p className="text-gray-300 text-sm leading-relaxed">
+                      Non ullamco magna qui non dolore sit ut prudent quis sit et ni si sed occaecat dolore consectetur tempor nostrud sit laboris in nostrud sed.
+                    </p>
+                  </div>
+                  <Button 
+                    asChild 
+                    className="bg-[#e63946] hover:bg-[#d62839] text-white border-none font-bold uppercase tracking-wider text-xs h-10 w-fit"
+                  >
+                    <Link href="/portfolio">VIEW DETAILS</Link>
+                  </Button>
+                </div>
+              </div>
+
+              {/* Brand 4 - BOSCH */}
+              <div className="group animate-fade-in-up relative overflow-hidden rounded-lg" style={{ animationDelay: '0.4s' }}>
+                <div className="bg-[#2a3d52] rounded-lg p-8 flex flex-col items-center justify-center aspect-video transition-all duration-300">
+                  <Image
+                    src="/prod4.jpg"
+                    alt="BOSCH Security System"
+                    width={300}
+                    height={200}
+                    className="w-full h-auto object-contain mb-6"
+                  />
+                  <h3 className="text-xl font-black text-white uppercase tracking-wider">BOSCH</h3>
+                </div>
+                {/* Hover Overlay */}
+                <div className="absolute inset-0 bg-[#0a1628] opacity-0 group-hover:opacity-100 transition-all duration-300 flex flex-col justify-between p-8 rounded-lg">
+                  <div>
+                    <h3 className="text-xl font-black text-white uppercase tracking-wider mb-4">BOSCH</h3>
+                    <p className="text-gray-300 text-sm leading-relaxed">
+                      Non ullamco magna qui non dolore sit ut prudent quis sit et ni si sed occaecat dolore consectetur tempor nostrud sit laboris in nostrud sed.
+                    </p>
+                  </div>
+                  <Button 
+                    asChild 
+                    className="bg-[#e63946] hover:bg-[#d62839] text-white border-none font-bold uppercase tracking-wider text-xs h-10 w-fit"
+                  >
+                    <Link href="/portfolio">VIEW DETAILS</Link>
+                  </Button>
+                </div>
+              </div>
+
+              {/* Brand 5 - DAHUA */}
+              <div className="group animate-fade-in-up relative overflow-hidden rounded-lg" style={{ animationDelay: '0.5s' }}>
+                <div className="bg-[#2a3d52] rounded-lg p-8 flex flex-col items-center justify-center aspect-video transition-all duration-300">
+                  <Image
+                    src="/prod5.jpg"
+                    alt="DAHUA Security System"
+                    width={300}
+                    height={200}
+                    className="w-full h-auto object-contain mb-6"
+                  />
+                  <h3 className="text-xl font-black text-white uppercase tracking-wider">DAHUA</h3>
+                </div>
+                {/* Hover Overlay */}
+                <div className="absolute inset-0 bg-[#0a1628] opacity-0 group-hover:opacity-100 transition-all duration-300 flex flex-col justify-between p-8 rounded-lg">
+                  <div>
+                    <h3 className="text-xl font-black text-white uppercase tracking-wider mb-4">DAHUA</h3>
+                    <p className="text-gray-300 text-sm leading-relaxed">
+                      Non ullamco magna qui non dolore sit ut prudent quis sit et ni si sed occaecat dolore consectetur tempor nostrud sit laboris in nostrud sed.
+                    </p>
+                  </div>
+                  <Button 
+                    asChild 
+                    className="bg-[#e63946] hover:bg-[#d62839] text-white border-none font-bold uppercase tracking-wider text-xs h-10 w-fit"
+                  >
+                    <Link href="/portfolio">VIEW DETAILS</Link>
+                  </Button>
+                </div>
+              </div>
+
+              {/* Brand 6 - LOREX */}
+              <div className="group animate-fade-in-up relative overflow-hidden rounded-lg" style={{ animationDelay: '0.6s' }}>
+                <div className="bg-[#2a3d52] rounded-lg p-8 flex flex-col items-center justify-center aspect-video transition-all duration-300">
+                  <Image
+                    src="/prod6.jpg"
+                    alt="LOREX Security System"
+                    width={300}
+                    height={200}
+                    className="w-full h-auto object-contain mb-6"
+                  />
+                  <h3 className="text-xl font-black text-white uppercase tracking-wider">LOREX</h3>
+                </div>
+                {/* Hover Overlay */}
+                <div className="absolute inset-0 bg-[#0a1628] opacity-0 group-hover:opacity-100 transition-all duration-300 flex flex-col justify-between p-8 rounded-lg">
+                  <div>
+                    <h3 className="text-xl font-black text-white uppercase tracking-wider mb-4">LOREX</h3>
+                    <p className="text-gray-300 text-sm leading-relaxed">
+                      Non ullamco magna qui non dolore sit ut prudent quis sit et ni si sed occaecat dolore consectetur tempor nostrud sit laboris in nostrud sed.
+                    </p>
+                  </div>
+                  <Button 
+                    asChild 
+                    className="bg-[#e63946] hover:bg-[#d62839] text-white border-none font-bold uppercase tracking-wider text-xs h-10 w-fit"
+                  >
+                    <Link href="/portfolio">VIEW DETAILS</Link>
+                  </Button>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>

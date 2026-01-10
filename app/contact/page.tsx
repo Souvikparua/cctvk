@@ -11,6 +11,9 @@ import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { MapPin, Phone, Mail, Clock } from "lucide-react"
 
+// Note: Metadata export is not available in client components
+// Consider moving metadata to a separate page.tsx if needed
+
 export default function ContactPage() {
   const [formData, setFormData] = useState({
     name: "",
