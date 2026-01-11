@@ -1,0 +1,211 @@
+'use client'
+
+import Link from "next/link"
+import Image from "next/image"
+import { Facebook, Clock, MapPin, Mail, MessageSquare, ArrowUp } from "lucide-react"
+import { useEffect, useState } from "react"
+
+export function Footer() {
+  const [isVisible, setIsVisible] = useState(false)
+  const currentYear = new Date().getFullYear()
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true)
+        }
+      },
+      { threshold: 0.1 }
+    )
+
+    const footer = document.getElementById('footer')
+    if (footer) {
+      observer.observe(footer)
+    }
+
+    return () => {
+      if (footer) {
+        observer.unobserve(footer)
+      }
+    }
+  }, [])
+
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
+  return (
+    <footer id="footer" className="relative bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-gray-300 overflow-hidden">
+      {/* Animated Background Elements */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute top-20 -left-20 w-72 h-72 bg-[#e63946]/10 rounded-full blur-3xl animate-pulse"></div>
+        <div className="absolute bottom-20 -right-20 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl animate-pulse delay-1000"></div>
+        <div className="absolute top-1/2 left-1/2 w-64 h-64 bg-purple-500/10 rounded-full blur-3xl animate-pulse delay-500"></div>
+      </div>
+
+      {/* Glass Effect Container */}
+      <div className="relative backdrop-blur-sm">
+        <div className="container mx-auto px-4 py-16">
+          <div className={`grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
+            {/* Company Info */}
+            <div className="group">
+              <Link href="/" className="inline-block mb-6 transform transition-transform duration-300 hover:scale-105">
+                <Image 
+                  src="/logo.png" 
+                  alt="UCAM Logo" 
+                  width={150} 
+                  height={50} 
+                  className="h-10 w-auto object-contain drop-shadow-[0_0_15px_rgba(230,57,70,0.3)]"
+                />
+              </Link>
+              <p className="text-gray-400 mb-6 leading-relaxed text-sm">
+                Keep your home or business safe with CCTV systems designed to provide 24/7 surveillance and peace of mind. Our expert team offers tailored security solutions, from installation to remote monitoring, ensuring your property is always protected.
+              </p>
+              <div className="flex space-x-3">
+                <a
+                  href="https://facebook.com"
+                  className="w-10 h-10 rounded-lg bg-white/5 backdrop-blur-md border border-white/10 hover:bg-[#e63946] hover:border-[#e63946] text-gray-400 hover:text-white flex items-center justify-center transition-all duration-300 hover:scale-110 hover:-translate-y-1 hover:shadow-lg hover:shadow-[#e63946]/50"
+                  aria-label="Facebook"
+                >
+                  <Facebook size={16} />
+                </a>
+                <a
+                  href="https://twitter.com"
+                  className="w-10 h-10 rounded-lg bg-white/5 backdrop-blur-md border border-white/10 hover:bg-[#e63946] hover:border-[#e63946] text-gray-400 hover:text-white flex items-center justify-center transition-all duration-300 hover:scale-110 hover:-translate-y-1 hover:shadow-lg hover:shadow-[#e63946]/50"
+                  aria-label="Twitter"
+                >
+                  <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                  </svg>
+                </a>
+                <a
+                  href="https://discord.com"
+                  className="w-10 h-10 rounded-lg bg-white/5 backdrop-blur-md border border-white/10 hover:bg-[#e63946] hover:border-[#e63946] text-gray-400 hover:text-white flex items-center justify-center transition-all duration-300 hover:scale-110 hover:-translate-y-1 hover:shadow-lg hover:shadow-[#e63946]/50"
+                  aria-label="Discord"
+                >
+                  <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515a.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0a12.64 12.64 0 0 0-.617-1.25a.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057a19.9 19.9 0 0 0 5.993 3.03a.078.078 0 0 0 .084-.028a14.09 14.09 0 0 0 1.226-1.994a.076.076 0 0 0-.041-.106a13.107 13.107 0 0 1-1.872-.892a.077.077 0 0 1-.008-.128a10.2 10.2 0 0 0 .372-.292a.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127a12.299 12.299 0 0 1-1.873.892a.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028a19.839 19.839 0 0 0 6.002-3.03a.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419c0-1.333.956-2.419 2.157-2.419c1.21 0 2.176 1.096 2.157 2.42c0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419c0-1.333.955-2.419 2.157-2.419c1.21 0 2.176 1.096 2.157 2.42c0 1.333-.946 2.418-2.157 2.418z"/>
+                  </svg>
+                </a>
+                <a
+                  href="https://tiktok.com"
+                  className="w-10 h-10 rounded-lg bg-white/5 backdrop-blur-md border border-white/10 hover:bg-[#e63946] hover:border-[#e63946] text-gray-400 hover:text-white flex items-center justify-center transition-all duration-300 hover:scale-110 hover:-translate-y-1 hover:shadow-lg hover:shadow-[#e63946]/50"
+                  aria-label="TikTok"
+                >
+                  <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+                  </svg>
+                </a>
+                <a
+                  href="https://youtube.com"
+                  className="w-10 h-10 rounded-lg bg-white/5 backdrop-blur-md border border-white/10 hover:bg-[#e63946] hover:border-[#e63946] text-gray-400 hover:text-white flex items-center justify-center transition-all duration-300 hover:scale-110 hover:-translate-y-1 hover:shadow-lg hover:shadow-[#e63946]/50"
+                  aria-label="YouTube"
+                >
+                  <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+            {/* Company Links */}
+            <div className="transform transition-all duration-700 delay-100" style={{ transitionDelay: '100ms' }}>
+              <h3 className="text-white font-bold text-sm uppercase tracking-wider mb-6 relative inline-block">
+                COMPANY
+                <span className="absolute -bottom-2 left-0 w-12 h-0.5 bg-gradient-to-r from-[#e63946] to-transparent"></span>
+              </h3>
+              <ul className="space-y-3">
+                {['Home', 'Our Services', 'Projects', 'Get a Free Quote', 'Blog', 'Contact'].map((item, index) => (
+                  <li key={item} className="transform transition-all duration-300 hover:translate-x-2" style={{ transitionDelay: `${index * 50}ms` }}>
+                    <Link href={item === 'Our Services' ? '/services' : item === 'Projects' ? '/portfolio' : item === 'Get a Free Quote' || item === 'Contact' ? '/contact' : item === 'Blog' ? '/about' : '/'} className="text-gray-400 hover:text-[#e63946] transition-colors text-sm flex items-center group">
+                      <span className="w-0 group-hover:w-2 h-0.5 bg-[#e63946] mr-0 group-hover:mr-2 transition-all duration-300"></span>
+                      {item}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Services Links */}
+            <div className="transform transition-all duration-700 delay-200" style={{ transitionDelay: '200ms' }}>
+              <h3 className="text-white font-bold text-sm uppercase tracking-wider mb-6 relative inline-block">
+                OUR SERVICES
+                <span className="absolute -bottom-2 left-0 w-12 h-0.5 bg-gradient-to-r from-[#e63946] to-transparent"></span>
+              </h3>
+              <ul className="space-y-3">
+                {['System Consultation', 'Installation Services', 'System Configuration', 'Monitoring Services', 'Maintenance', 'Storage and Backup'].map((item, index) => (
+                  <li key={item} className="text-gray-400 hover:text-[#e63946] transition-all duration-300 text-sm cursor-pointer transform hover:translate-x-2 flex items-center group" style={{ transitionDelay: `${index * 50}ms` }}>
+                    <span className="w-0 group-hover:w-2 h-0.5 bg-[#e63946] mr-0 group-hover:mr-2 transition-all duration-300"></span>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Contact Info */}
+            <div className="transform transition-all duration-700 delay-300" style={{ transitionDelay: '300ms' }}>
+              <div className="space-y-6">
+                <div className="group p-4 rounded-xl bg-white/5 backdrop-blur-md border border-white/10 hover:bg-white/10 hover:border-[#e63946]/50 transition-all duration-300 hover:shadow-lg hover:shadow-[#e63946]/10">
+                  <div className="flex items-start gap-3">
+                    <Clock size={18} className="text-[#e63946] mt-1 flex-shrink-0 group-hover:scale-110 transition-transform duration-300" />
+                    <div>
+                      <p className="text-white font-semibold text-sm mb-1">We're Open</p>
+                      <p className="text-gray-400 text-sm">Monday - Saturday 08.00 - 18.00</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="group p-4 rounded-xl bg-white/5 backdrop-blur-md border border-white/10 hover:bg-white/10 hover:border-[#e63946]/50 transition-all duration-300 hover:shadow-lg hover:shadow-[#e63946]/10">
+                  <div className="flex items-start gap-3">
+                    <MapPin size={18} className="text-[#e63946] mt-1 flex-shrink-0 group-hover:scale-110 transition-transform duration-300" />
+                    <div>
+                      <p className="text-white font-semibold text-sm mb-1">Workshop Location</p>
+                      <p className="text-gray-400 text-sm">100 S Main St, New York, NY</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="group p-4 rounded-xl bg-white/5 backdrop-blur-md border border-white/10 hover:bg-white/10 hover:border-[#e63946]/50 transition-all duration-300 hover:shadow-lg hover:shadow-[#e63946]/10">
+                  <div className="flex items-start gap-3">
+                    <MessageSquare size={18} className="text-[#e63946] mt-1 flex-shrink-0 group-hover:scale-110 transition-transform duration-300" />
+                    <div>
+                      <p className="text-white font-semibold text-sm mb-1">Send a Message</p>
+                      <a href="mailto:contact@ucam-cctv.com" className="text-gray-400 hover:text-[#e63946] transition-colors text-sm">
+                        contact@ucam-cctv.com
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Bottom Bar with Glass Effect */}
+          <div className={`mt-12 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 border-t border-white/10 backdrop-blur-md transition-all duration-1000 delay-500 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
+            <p className="text-gray-500 text-sm">Copyright {currentYear} - Ucam by Designesia</p>
+            <div className="flex space-x-6">
+              <Link href="/terms" className="text-gray-400 hover:text-[#e63946] text-sm transition-all duration-300 hover:scale-105 relative group">
+                Terms & Conditions
+                <span className="absolute -bottom-1 left-0 w-0 group-hover:w-full h-0.5 bg-[#e63946] transition-all duration-300"></span>
+              </Link>
+              <Link href="/privacy" className="text-gray-400 hover:text-[#e63946] text-sm transition-all duration-300 hover:scale-105 relative group">
+                Privacy Policy
+                <span className="absolute -bottom-1 left-0 w-0 group-hover:w-full h-0.5 bg-[#e63946] transition-all duration-300"></span>
+              </Link>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Scroll to Top Button */}
+      <button
+        onClick={scrollToTop}
+        className="fixed bottom-8 right-8 w-12 h-12 rounded-full bg-[#e63946]/90 backdrop-blur-md border border-white/20 text-white flex items-center justify-center shadow-lg shadow-[#e63946]/50 hover:bg-[#e63946] hover:scale-110 transition-all duration-300 z-50 group"
+        aria-label="Scroll to top"
+      >
+        <ArrowUp size={20} className="group-hover:-translate-y-1 transition-transform duration-300" />
+      </button>
+    </footer>
+  )
+}
