@@ -1,5 +1,6 @@
 @import "tailwindcss";
 
+<<<<<<< HEAD
 /* Lenis Smooth Scroll */
 html.lenis, html.lenis body {
   height: auto;
@@ -21,6 +22,8 @@ html.lenis, html.lenis body {
   pointer-events: none;
 }
 
+=======
+>>>>>>> c817f247e2974ea16dd731c5c18a31fbff58439a
 :root {
   --background: 0 0% 100%;
   --foreground: 222.2 84% 4.9%;

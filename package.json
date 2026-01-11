@@ -16,7 +16,10 @@
     "class-variance-authority": "^0.7.0",
     "clsx": "^2.1.0",
     "framer-motion": "^12.25.0",
+<<<<<<< HEAD
     "lenis": "^1.3.17",
+=======
+>>>>>>> c817f247e2974ea16dd731c5c18a31fbff58439a
     "lucide-react": "^0.400.0",
     "next": "latest",
     "react": "latest",

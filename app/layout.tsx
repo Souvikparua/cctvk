@@ -4,7 +4,10 @@ import { Poppins, Orbitron } from "next/font/google"
 import { WhatsAppFloat } from "@/components/whatsapp-float"
 import { Chatbot } from "@/components/chatbot"
 import { CookieConsent } from "@/components/cookie-consent"
+<<<<<<< HEAD
 import { SmoothScroll } from "@/components/smooth-scroll"
+=======
+>>>>>>> c817f247e2974ea16dd731c5c18a31fbff58439a
 import "./globals.css"
 
 const poppins = Poppins({
@@ -162,7 +165,10 @@ export default function RootLayout({
         />
       </head>
       <body className={`${poppins.variable} ${orbitron.variable} font-sans antialiased`}>
+<<<<<<< HEAD
         <SmoothScroll />
+=======
+>>>>>>> c817f247e2974ea16dd731c5c18a31fbff58439a
         {children}
         <Chatbot />
         <WhatsAppFloat />
