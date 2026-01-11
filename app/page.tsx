@@ -167,8 +167,8 @@ export default function HomePage() {
         >
             {/* Officially Certified Badge */}
             <div className="flex items-center justify-center mb-8">
-              <BlinkingDot />
-              <span className="text-white text-sm font-bold uppercase tracking-[0.2em]">Officially Certified</span>
+              <p className="text-[#e63946] text-xs font-bold tracking-[0.3em] uppercase mb-2">
+              <BlinkingDot />Officially Certified</p>
             </div>
 
             <h1 className="text-4xl md:text-6xl lg:text-7xl font-black uppercase tracking-wider text-white mb-6 leading-tight">
@@ -220,8 +220,10 @@ export default function HomePage() {
         <div className="absolute inset-0 bg-black/60"></div>
         <div className="container mx-auto px-4 relative z-10">
           <div className="text-center mb-12">
+            <p className="text-[#e63946] text-xs font-bold tracking-[0.3em] uppercase mb-2">
+              <BlinkingDot />Get an instant price in just a few steps</p>
             <h2 className="text-4xl font-black text-white uppercase tracking-wider flex items-center justify-center">
-              <BlinkingDot />Automated Quotation
+              Automated Quotation
             </h2>
             <p className="text-gray-200 mt-4">Select your requirements below</p>
           </div>
@@ -318,15 +320,20 @@ export default function HomePage() {
       {/* How It Works */}
       <section className="py-24 bg-[#1a2332] overflow-hidden">
         <div className="container mx-auto px-4">
-          <motion.h2 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ type: "spring", stiffness: 100 }}
-            className="text-4xl font-black text-white uppercase mb-16 text-center flex items-center justify-center"
-          >
-            <BlinkingDot />How It Works
-          </motion.h2>
+          <div className="text-center mb-16">
+            <p className="text-[#e63946] text-xs font-bold tracking-[0.3em] uppercase mb-2 flex items-center justify-center">
+              <BlinkingDot />Our process, simplified
+            </p>
+            <motion.h2 
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ type: "spring", stiffness: 100 }}
+              className="text-4xl font-black text-white uppercase flex items-center justify-center"
+            >
+              How It Works
+            </motion.h2>
+          </div>
           
           <div className="relative overflow-hidden">
             <motion.div 
@@ -390,14 +397,19 @@ export default function HomePage() {
       {/* Why Choose Our Platform? */}
       <section className="py-24 bg-[#0a1628]">
         <div className="container mx-auto px-4 text-center">
-          <motion.h2 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-4xl font-black text-white uppercase tracking-wider mb-16 flex items-center justify-center"
-          >
-            <BlinkingDot />Only the Best for Your Safety
-          </motion.h2>
+          <div className="mb-16">
+            <p className="text-[#e63946] text-xs font-bold tracking-[0.3em] uppercase mb-2 flex items-center justify-center">
+              <BlinkingDot />Trusted quality and performance
+            </p>
+            <motion.h2 
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="text-4xl font-black text-white uppercase tracking-wider flex items-center justify-center"
+            >
+              Only the Best for Your Safety
+            </motion.h2>
+          </div>
           
           <motion.div 
             variants={containerVariants}
@@ -429,9 +441,10 @@ export default function HomePage() {
       <section className="py-24 bg-[#0a1628]">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
-            <p className="text-[#e63946] text-xs font-bold tracking-[0.3em] uppercase mb-2">Most Complete</p>
+            <p className="text-[#e63946] text-xs font-bold tracking-[0.3em] uppercase mb-2">
+              <BlinkingDot />Trusted Brands</p>
             <h2 className="text-4xl md:text-5xl font-black text-white uppercase tracking-wider flex items-center justify-center">
-              <BlinkingDot />Brand Choice
+              Brand Choice
             </h2>
           </div>
 
@@ -493,9 +506,14 @@ export default function HomePage() {
              whileInView={{ opacity: 1, scale: 1 }}
              viewport={{ once: true }}
           >
-            <h2 className="text-4xl font-black text-white uppercase mb-6 flex items-center justify-center">
-              <BlinkingDot />Check Availability
-            </h2>
+            <div className="mb-6">
+              <p className="text-[#e63946] text-xs font-bold tracking-[0.3em] uppercase mb-2 flex items-center justify-center">
+                <BlinkingDot />Availability
+              </p>
+              <h2 className="text-4xl font-black text-white uppercase flex items-center justify-center">
+                Check Availability
+              </h2>
+            </div>
             <p className="text-gray-400 mb-10">Enter your PIN code to see if we service your area.</p>
             
             <div className="flex flex-col md:flex-row gap-4 justify-center items-center">
